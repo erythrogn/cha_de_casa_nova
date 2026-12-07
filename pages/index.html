@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chá de Casa Nova — Lista de Presentes e Presença</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-900: #102542;
+      --navy-800: #1b3a63;
+      --navy-600: #395c8a;
+      --sky-500: #6ca6d8;
+      --sky-400: #8ec0ea;
+      --sky-200: #cfe4f7;
+      --sky-100: #e7f2fc;
+      --sky-50: #f4f9fe;
+      --gold-500: #c9a259;
+      --gold-100: #f9f2e3;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-strong: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.82);
+      --shadow-soft: 0 12px 36px rgba(16, 37, 66, 0.08);
+      --shadow-hover: 0 18px 44px rgba(16, 37, 66, 0.14);
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--navy-900);
+      background: linear-gradient(145deg, #edf5fc 0%, #daeafa 48%, #c9e1f6 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.55;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(72px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+    }
+
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: #b7d7f4;
+      top: -120px;
+      left: -100px;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: #d7e9fa;
+      top: 38%;
+      right: -110px;
+    }
+
+    .orb-3 {
+      width: 340px;
+      height: 340px;
+      background: #f3e6ca;
+      bottom: -100px;
+      left: 22%;
+      opacity: 0.45;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero {
+      border-radius: var(--radius-xl);
+      padding: 46px 40px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top center, rgba(142, 192, 234, 0.25), transparent 64%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(108, 166, 216, 0.35);
+      color: var(--navy-800);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge svg {
+      width: 15px;
+      height: 15px;
+      color: var(--gold-500);
+    }
+
+    .hero h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--navy-900);
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-subtitle {
+      max-width: 640px;
+      margin: 0 auto 26px;
+      color: var(--navy-600);
+      font-size: 1.02rem;
+    }
+
+    .event-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(231, 242, 252, 0.8);
+      border: 1px solid rgba(142, 192, 234, 0.45);
+      color: var(--navy-800);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .meta-pill svg {
+      width: 16px;
+      height: 16px;
+      color: var(--sky-500);
+      flex-shrink: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy-800), var(--navy-900));
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(16, 37, 66, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(16, 37, 66, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.86);
+      color: var(--navy-800);
+      border-color: rgba(108, 166, 216, 0.45);
+    }
+
+    .btn-secondary:hover {
+      background: #ffffff;
+      border-color: var(--sky-500);
+      transform: translateY(-2px);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .stat-box {
+      padding: 16px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(142, 192, 234, 0.4);
+    }
+
+    .stat-value {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy-600);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .setup-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(249, 242, 227, 0.88);
+      border: 1px solid rgba(201, 162, 89, 0.45);
+      color: #6b5220;
+      font-size: 0.86rem;
+      margin-bottom: 22px;
+    }
+
+    .setup-banner.visible {
+      display: flex;
+    }
+
+    .setup-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .setup-banner svg {
+      width: 18px;
+      height: 18px;
+      color: var(--gold-500);
+      flex-shrink: 0;
+    }
+
+    .controls-bar {
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 460px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: var(--navy-600);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px 12px 44px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(108, 166, 216, 0.42);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--navy-900);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      border-color: var(--sky-500);
+      box-shadow: 0 0 0 4px rgba(108, 166, 216, 0.18);
+    }
+
+    .availability-toggle {
+      display: inline-flex;
+      background: rgba(231, 242, 252, 0.85);
+      border: 1px solid rgba(142, 192, 234, 0.45);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .toggle-btn {
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--navy-600);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .toggle-btn.active {
+      background: #ffffff;
+      color: var(--navy-900);
+      box-shadow: 0 3px 10px rgba(16, 37, 66, 0.08);
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-pill {
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(142, 192, 234, 0.45);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--navy-800);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cat-pill:hover {
+      background: #ffffff;
+      border-color: var(--sky-500);
+    }
+
+    .cat-pill.active {
+      background: var(--navy-800);
+      color: #ffffff;
+      border-color: var(--navy-800);
+    }
+
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    .gift-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .gift-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .gift-card.taken {
+      opacity: 0.78;
+    }
+
+    .gift-card.taken:hover {
+      transform: none;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .gift-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, #f7fbff 0%, #e4f0fb 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gift-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gift-card:not(.taken):hover .gift-media img {
+      transform: scale(1.05);
+    }
+
+    .gift-card.taken .gift-media img {
+      filter: grayscale(40%);
+    }
+
+    .gift-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--sky-500);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .gift-fallback svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    .gift-fallback span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--navy-600);
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .status-badge.available {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--navy-800);
+      border: 1px solid rgba(108, 166, 216, 0.45);
+    }
+
+    .status-badge.taken {
+      background: rgba(16, 37, 66, 0.84);
+      color: #ffffff;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ca982;
+    }
+
+    .status-badge.taken .status-dot {
+      background: var(--gold-500);
+    }
+
+    .gift-body {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .gift-category {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sky-500);
+    }
+
+    .gift-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .gift-action-btn {
+      margin-top: 6px;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(108, 166, 216, 0.42);
+      background: rgba(231, 242, 252, 0.82);
+      color: var(--navy-800);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .gift-action-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .gift-action-btn:hover:not(:disabled) {
+      background: var(--navy-800);
+      color: #ffffff;
+      border-color: var(--navy-800);
+    }
+
+    .gift-action-btn:disabled {
+      background: rgba(207, 228, 247, 0.45);
+      color: var(--navy-600);
+      border-color: rgba(142, 192, 234, 0.3);
+      cursor: not-allowed;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 52px 24px;
+      border-radius: var(--radius-lg);
+      color: var(--navy-600);
+    }
+
+    .empty-state svg {
+      width: 40px;
+      height: 40px;
+      color: var(--sky-500);
+      margin-bottom: 12px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 37, 66, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: var(--radius-xl);
+      background: var(--glass-strong);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 24px 64px rgba(16, 37, 66, 0.24);
+      padding: 30px 28px;
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .modal-header h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.1;
+    }
+
+    .modal-header p {
+      font-size: 0.88rem;
+      color: var(--navy-600);
+      margin-top: 4px;
+    }
+
+    .icon-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(142, 192, 234, 0.5);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--navy-800);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .icon-close:hover {
+      background: var(--navy-800);
+      color: #ffffff;
+    }
+
+    .icon-close svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .selected-gift-preview {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(231, 242, 252, 0.85);
+      border: 1px solid rgba(108, 166, 216, 0.45);
+      margin-bottom: 18px;
+    }
+
+    .selected-gift-preview img {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .selected-gift-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .selected-gift-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sky-500);
+    }
+
+    .selected-gift-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      line-height: 1.35;
+    }
+
+    .clear-gift-btn {
+      background: transparent;
+      border: none;
+      color: var(--navy-600);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy-800);
+      margin-bottom: 7px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(108, 166, 216, 0.48);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--navy-900);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--navy-800);
+      box-shadow: 0 0 0 4px rgba(108, 166, 216, 0.22);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    .attendance-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .radio-card {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .radio-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .radio-card-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(108, 166, 216, 0.45);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--navy-800);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .radio-card-box svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .radio-card input:checked + .radio-card-box {
+      background: var(--navy-800);
+      color: #ffffff;
+      border-color: var(--navy-800);
+      box-shadow: 0 8px 18px rgba(16, 37, 66, 0.18);
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .success-view {
+      display: none;
+      text-align: center;
+      padding: 16px 8px 6px;
+    }
+
+    .success-view.visible {
+      display: block;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: rgba(231, 242, 252, 0.95);
+      border: 1px solid rgba(108, 166, 216, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy-800);
+    }
+
+    .success-icon svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .success-view h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2rem;
+      color: var(--navy-900);
+      margin-bottom: 8px;
+    }
+
+    .success-view p {
+      color: var(--navy-600);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 150;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      background: var(--navy-900);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 14px 32px rgba(16, 37, 66, 0.25);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      max-width: 360px;
+    }
+
+    .toast.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      color: var(--navy-600);
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        padding: 34px 22px 28px;
+      }
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+      .attendance-options {
+        grid-template-columns: 1fr;
+      }
+      .modal-dialog {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+
+  <div class="page-shell">
+    <header class="hero glass-card">
+      <div class="hero-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>
+        <span>Novo Começo</span>
+      </div>
+      <h1 id="eventTitle">Chá de Casa Nova</h1>
+      <p class="hero-subtitle" id="eventSubtitle">
+        Estamos abrindo as portas do nosso novo lar e queremos celebrar esse momento especial com você. Confirme sua presença e, se desejar nos presentear, escolha um item da nossa lista abaixo.
+      </p>
+
+      <div class="event-meta">
+        <div class="meta-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+          <span id="eventDate">Data a definir</span>
+        </div>
+        <div class="meta-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="eventTime">Horário a definir</span>
+        </div>
+        <div class="meta-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="eventLocation">Endereço do novo lar</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" id="openRsvpBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Confirmar Presença</span>
+        </button>
+        <a href="#lista-presentes" class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          <span>Ver Lista de Presentes</span>
+        </a>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-value" id="statTotal">30</div>
+          <div class="stat-label">Total na Lista</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="statAvailable">30</div>
+          <div class="stat-label">Disponíveis</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="statTaken">0</div>
+          <div class="stat-label">Já Escolhidos</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="setup-banner" id="setupBanner">
+      <div class="setup-banner-left">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>Modo demonstração local ativo: cole a URL do seu Google Apps Script em <strong>CONFIG.APPS_SCRIPT_URL</strong> para enviar respostas diretamente para a Planilha Google.</span>
+      </div>
+    </div>
+
+    <section id="lista-presentes">
+      <div class="controls-bar glass-card">
+        <div class="controls-top">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchInput" placeholder="Buscar presente na lista...">
+          </div>
+
+          <div class="availability-toggle" role="group" aria-label="Filtro de disponibilidade">
+            <button type="button" class="toggle-btn active" data-availability="all">Todos</button>
+            <button type="button" class="toggle-btn" data-availability="available">Apenas disponíveis</button>
+          </div>
+        </div>
+
+        <div class="category-pills" id="categoryPills"></div>
+      </div>
+
+      <div class="gifts-grid" id="giftsGrid"></div>
+    </section>
+
+    <footer>
+      <p>As fotos exibidas são ilustrativas para referência do item. Sua presença é o nosso maior presente.</p>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="rsvpModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+      <div id="formContainer">
+        <div class="modal-header">
+          <div>
+            <h2 id="modalHeading">Confirmar Presença</h2>
+            <p>Preencha seus dados para registrar na nossa lista.</p>
+          </div>
+          <button type="button" class="icon-close" id="closeModalBtn" aria-label="Fechar janela">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="selected-gift-preview" id="selectedGiftPreview" style="display: none;">
+          <img id="previewGiftImg" src="" alt="">
+          <div class="selected-gift-info">
+            <div class="selected-gift-label">Presente Selecionado</div>
+            <div class="selected-gift-name" id="previewGiftName"></div>
+          </div>
+          <button type="button" class="clear-gift-btn" id="clearGiftBtn">Remover</button>
+        </div>
+
+        <form id="rsvpForm">
+          <div class="form-group">
+            <label for="guestName">Seu nome completo</label>
+            <input type="text" id="guestName" class="form-control" placeholder="Ex.: Maria Silva" required>
+          </div>
+
+          <div class="form-group">
+            <label>Você poderá comparecer?</label>
+            <div class="attendance-options">
+              <label class="radio-card">
+                <input type="radio" name="attendance" value="Sim" checked>
+                <span class="radio-card-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Sim, estarei lá</span>
+                </span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="attendance" value="Não">
+                <span class="radio-card-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  <span>Não poderei ir</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="giftSelect">Presente escolhido (opcional)</label>
+            <select id="giftSelect" class="form-control"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="guestMessage">Deixe um recado (opcional)</label>
+            <textarea id="guestMessage" class="form-control" placeholder="Escreva uma mensagem carinhosa para o novo lar..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <span>Enviar Confirmação</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="success-view" id="successView">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3>Confirmação Registrada</h3>
+        <p id="successSummary"></p>
+        <button type="button" class="btn btn-primary" id="doneSuccessBtn">Voltar para a Lista</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CONFIG = {
+      APPS_SCRIPT_URL: "COLE_AQUI_A_URL_DO_SEU_APPS_SCRIPT",
+      EVENT_TITLE: "Chá de Casa Nova",
+      EVENT_DATE: "Sábado, 19 de Dezembro de 2026",
+      EVENT_TIME: "A partir das 16h00",
+      EVENT_LOCATION: "Nosso Novo Lar"
+    };
+
+    const GIFTS = [
+  {
+    "id": 1,
+    "categoria": "Cozinha - Preparo",
+    "nome": "Jogo de panelas (4 ou 5 peças)",
+    "img": "https://http2.mlstatic.com/D_NQ_NP_750807-MLB109705273112_042026-O-jogo-de-4-panelas-ceramica-antiaderente-inducao-3-utensilios.webp",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyrHcwXtlPf8bBvU592QfMI4vFnFEW0w__Vtvt2IXNxafmJFNpxSmdbYg&s=10"
+  },
+  {
+    "id": 2,
+    "categoria": "Cozinha - Preparo",
+    "nome": "Panela de pressão 4,5L",
+    "img": "https://lebiscuit.vteximg.com.br/arquivos/ids/87606110-400-400/5133428_00000_10.jpg?v=639208622903470000",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIrsrg8gax9g8mWp6Ow1JkEVFcwshVwXkwaXrxoJUJd_fcMZNELQEkBNWo&s=10"
+  },
+  {
+    "id": 3,
+    "categoria": "Cozinha - Preparo",
+    "nome": "Frigideira grande + leiteira / fervedor",
+    "img": "https://http2.mlstatic.com/D_NQ_NP_835613-MLB112692277571_062026-O.webp",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMrL1002-m-fu8uPhK_GRtC657IzXBAB0dsO6BLeFIxVgcJPWrOCP9lw4&s=10"
+  },
+  {
+    "id": 4,
+    "categoria": "Cozinha - Preparo",
+    "nome": "Assadeira / refratário de vidro com tampa (tipo Marinex)",
+    "img": "https://http2.mlstatic.com/D_NQ_NP_938934-MLB110045987734_042026-O.webp",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAGbS9QWJOw5k2a0eYY_qejo0jCJ-yVBEHZCEO88w8ozlhZTMqU-Z5Sfcd&s=10"
+  },
+  {
+    "id": 5,
+    "categoria": "Cozinha - Utensílios",
+    "nome": "Jogo de facas de corte + tábua de corte",
+    "img": "https://http2.mlstatic.com/D_NQ_NP_747626-MLA115034680118_082026-O.webp",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRY1HtvbYJeVMenAVYZGscI_FleGf_0hvbXAqA3sb23aGMsSEt7FbFIv1X_&s=10"
+  },
+  {
+    "id": 6,
+    "categoria": "Cozinha - Utensílios",
+    "nome": "Kit de utensílios de silicone/nylon (concha, escumadeira, espátula, colher grande, pegador)",
+    "img": "https://carrefourbr.vtexassets.com/arquivos/ids/197931478/image-0.jpg?v=638910809470100000",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvkTDETF4QAuN051q3VDe2NLWHbc15EJ2UgaLvSGzrf8UWl4DnMt_yZBv0&s=10"
+  },
+  {
+    "id": 7,
+    "categoria": "Cozinha - Utensílios",
+    "nome": "Escorredor de macarrão + escorredor de arroz",
+    "img": "https://brinox.vtexassets.com/arquivos/ids/275918/escorredor-de-massa-brinox-suprema-aco-inox.jpg?v=638851708120070000",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ70fWrR0cQVXNLvElDcn0bW0xu8sNlKVCqHCYt4mwiRgfTpckLl2YmaUwY&s=10"
+  },
+  {
+    "id": 8,
+    "categoria": "Cozinha - Utensílios",
+    "nome": "Ralador multiuso + descascador + abridor de latas/garrafas",
+    "img": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lxty73e29n0f38",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5w2ie-r4vwZMFgAzkARBkt6Bvlf4VdwfRRMqUlPL_sTy2wuWxhx6ufUYe&s=10"
+  },
+  {
+    "id": 9,
+    "categoria": "Cozinha - Utensílios",
+    "nome": "Peneira média + copo medidor",
+    "img": "https://http2.mlstatic.com/D_NQ_NP_638421-MLM108144593621_032026-O-copo-medidor-1l-inox-304-com-tampa-p-cafe-e-cozinha.webp",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSWCSKYqndpsat7Xh6VuW76i-TRloYVMKP4p4PQMRwsINKEQvZKeD4ahg&s=10"
+  },
+  {
+    "id": 10,
+    "categoria": "Cozinha - Organização",
+    "nome": "Jogo de tigelas / bowls (3 tamanhos)",
+    "img": "https://t62533.vteximg.com.br/arquivos/ids/942550-1000-1000/223999-1600-auto.jpg?v=638248824757100000",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9j7yvWz_hWBqK44IzA1LZyBA7O-FSL52y4gOflezf-r2DapsNFPXUWGZb&s=10"
+  },
+  {
+    "id": 11,
+    "categoria": "Cozinha - Organização",
+    "nome": "Kit de potes herméticos (6 a 10 peças)",
+    "img": "https://http2.mlstatic.com/D_NQ_NP_777723-MLA109742348077_032026-O.webp",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlhM66rWGnsefUzRXgelY5UIM9C385QvNJrJtZBa10vxFG_jyZzhz1Di4&s=10"
+  },
+  {
+    "id": 12,
+    "categoria": "Cozinha - Organização",
+    "nome": "Jogo de potes para mantimentos (arroz, feijão, açúcar, café, farinha de tapioca)",
+    "img": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-ltolxv1ijh9l63",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWQ2ol99ifK9nBDvzVQYYtmijRqTKWDheOUtaM7imzfCb5DSyWUgRHE8Ex&s=10"
+  },
+  {
+    "id": 13,
+    "categoria": "Cozinha - Organização",
+    "nome": "Porta-temperos",
+    "img": "https://estreladolar.com.br/wp-content/uploads/2025/03/ChatGPT-Image-8-de-jan.-de-2026-13_13_18.png",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgCcmtbPp5Xhj-50bv9Y5tvGCtaOyPVdVKbVlPSm-tlVOmkUobQfXLEig&s=10"
+  },
+  {
+    "id": 14,
+    "categoria": "Café e Mesa Posta",
+    "nome": "Garrafa térmica de café (1L) + suporte de coador",
+    "img": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-mcce1nxfgj4wd5",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKj8dEMWqpfJeH_qA6X60UiL2f_tEUvVR53vW8Lhj3WMBYPQR_8qa690W9&s=10"
+  },
+  {
+    "id": 15,
+    "categoria": "Café e Mesa Posta",
+    "nome": "Aparelho de jantar (4 a 6 pratos rasos + 4 a 6 pratos fundos)",
+    "img": "https://images.tcdn.com.br/img/img_prod/908316/aparelho_jogo_de_jantar_em_porcelana_azul_floral_1_20261028103459_29be525da6b1.jpeg",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIM5f0n9zqaRYznPAcaL9qwO4eAIFhnv67JewzsoCtT456hPVCZpCM_9g4&s=10"
+  },
+  {
+    "id": 16,
+    "categoria": "Café e Mesa Posta",
+    "nome": "Jogo de talheres (16 ou 24 peças)",
+    "img": "https://copalux.cdn.magazord.com.br/img/2025/03/produto/11477/jogo-de-talheres-24-pecas-tramontina-buzios-23799071-inox-01.png",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8vn4wo2T6afGtOYE4XLWSia3JDzSXDh0xuL1RQq5eU_8WCpXPM7MwDt-W&s=10"
+  },
+  {
+    "id": 17,
+    "categoria": "Café e Mesa Posta",
+    "nome": "Jogo de copos de vidro (6 unidades)",
+    "img": "https://www.havan.com.br/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/j/o/jogo-de-copos-de-vidro-havan-casa-miami-360ml_1340480.jpg",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREiq6kB4wfXdFhwGsZ2hD17CtbaH_YOV9uRqaqkR3XIsRUrVXBPIF8YBrv&s=10"
+  },
+  {
+    "id": 18,
+    "categoria": "Café e Mesa Posta",
+    "nome": "Jogo de taças (6 unidades)",
+    "img": "https://images.tcdn.com.br/img/img_prod/1180967/jogo_6_tacas_de_cristal_furta_cor_450ml_elegante_26420_vencedor_33486_1_2aa60d2b45eeaf630c00735c84cc73d3.jpg",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-MwPj75AMxVZJNO5-Sug2kgP_O28ZgbX3cF5FQitJ_36EHHd0hG4MZFs&s=10"
+  },
+  {
+    "id": 19,
+    "categoria": "Café e Mesa Posta",
+    "nome": "Jogo de canecas (4 unidades)",
+    "img": "https://images.tcdn.com.br/img/img_prod/908316/jogo_de_6_canecas_em_porcelana_azul_colonial_200_m_1_20260617160842_3eb94c8ea3b5.jpeg",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBV27FE4haIW1S43SQmBlhlg8MKrK-YNiqzOjoGAS_uLjbyWGkXMXng9Tb&s=10"
+  },
+  {
+    "id": 20,
+    "categoria": "Café e Mesa Posta",
+    "nome": "Jarra de vidro/acrílico (1,5L a 2L) + travessa de servir / saladeira",
+    "img": "https://http2.mlstatic.com/D_NQ_NP_677917-MLA115743527206_092026-O.webp",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIWNR2mlCprkZLlu56jAVu4NKJ6djPgtVgKuXcdc-9crLpd4ikThoMYpA&s=10"
+  },
+  {
+    "id": 21,
+    "categoria": "Cama, Banho e Lavanderia",
+    "nome": "Jogos de toalhas de banho e rosto (2 jogos)",
+    "img": "https://toalhashow.cdn.magazord.com.br/img/2025/09/produto/6308/jogo-de-toalha-popular-viena-algodao-alta-absorcao-custo-beneficio-atacado-barata-macia-grande-hotel-pousada-2.jpg?ims=800x800",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSi6PglZrakZWEKGXfSDR6wYM9q_O1KfQe3_Lk6F2y-Ehn-p-ytDF8BqvC0&s=10"
+  },
+  {
+    "id": 22,
+    "categoria": "Cama, Banho e Lavanderia",
+    "nome": "Jogo de lençol de casal com elástico + fronhas",
+    "img": "https://images.tcdn.com.br/img/img_prod/615256/jogo_cama_lencol_bali_king_percal_180_fios_100_algodao_ponto_palito_4_pecas_azul_claro_17267_1_f52dc2b031e54023cadbc7925f9aa32e.jpg",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQudIfO5-_tb4XyeIq9Rz29ZoOL890bDAJa7KRkftpQQgym8vpwJYGLpYI&s=10"
+  },
+  {
+    "id": 23,
+    "categoria": "Cama, Banho e Lavanderia",
+    "nome": "Cesto de roupa suja + varal de chão dobrável",
+    "img": "https://http2.mlstatic.com/D_NQ_NP_660553-MLB113761640697_062026-O.webp",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsJSPZCF4e4_mzU3amtsWH-16PNkKCErJAxsGjn14llxzosJERxuzCH_Q&s=10"
+  },
+  {
+    "id": 24,
+    "categoria": "Cama, Banho e Lavanderia",
+    "nome": "Kit de banheiro (porta-escova, saboneteira e lixeira pequena)",
+    "img": "https://cdn.awsli.com.br/2500x2500/1866/1866589/produto/191338742/43f3695a2b.jpg",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYHl6Z2zH7ppi1byu4LHMqfYEC60xFkEbVWTRvc0WaazVrnSOCy9xX8FE&s=10"
+  },
+  {
+    "id": 25,
+    "categoria": "Cama, Banho e Lavanderia",
+    "nome": "Tapete antiderrapante para banheiro + tapete de entrada",
+    "img": "https://down-br.img.susercontent.com/file/br-11134207-81zu1-mkntbzp8jpj6d5",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLnzC2KLAbPHMGxmWqDWLQogMlf3nPES5B_SXRIbLwg1Vve6WVdK7hSSpS&s=10"
+  },
+  {
+    "id": 26,
+    "categoria": "Cozinha - Têxtil",
+    "nome": "Kit de panos de prato (4 a 6 unidades) + luva térmica",
+    "img": "https://http2.mlstatic.com/D_NQ_NP_983372-MLB114551637439_072026-O.webp",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzRK3NFBhtF1MJdUlC2GPPRjmcYw60MtJXPGEJaLlUBUF1XiooCXm9VqYG&s=10"
+  },
+  {
+    "id": 27,
+    "categoria": "Eletroportáteis",
+    "nome": "Liquidificador",
+    "img": "https://a-static.mlcdn.com.br/420x420/liquidificador-eletrico-multifuncional-para-cozinha-e-preparos-rapidos-entrega-agil-moderno-rick-imports/riberken/liqui-portatil-15/18da8d984cd305b7144765b5969c0142.jpeg",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJghqt3ob-Pjiqo6NlfD0ZxIHSdf_qmN5vv8WWVScXbSYeR_FBrZ-_QhZ0&s=10"
+  },
+  {
+    "id": 28,
+    "categoria": "Eletroportáteis",
+    "nome": "Sanduicheira / grill elétrico",
+    "img": "https://a-static.mlcdn.com.br/420x420/sanduicheira-grill-eletrica-220v-110v-antiaderente-preto-be-smart/estacaobras/f25328/adad245204a74822be3ecf5db782f609.jpeg",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHONS0nDCTJ8fQlDP0hGAk96ktBKL-gVr1sHLgp0YOeaFFK0C8xPk0G0I&s=10"
+  },
+  {
+    "id": 29,
+    "categoria": "Eletroportáteis",
+    "nome": "Mixer de mão ou mini processador",
+    "img": "https://http2.mlstatic.com/D_NQ_NP_989507-MLB113720372877_062026-O-mixer-de-mao-portatil-4-em-1-fue-processador-potente-500wats.webp",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKKMETCZCFZ_quW2MwPnMEMp02htFNksgUSCtukKur6L1cgnmfZCN1-ME1&s=10"
+  },
+  {
+    "id": 30,
+    "categoria": "Eletroportáteis",
+    "nome": "Cafeteira ou chaleira elétrica",
+    "img": "https://estreladolar.com.br/wp-content/uploads/2025/12/Gemini_Generated_Image_o6n6eeo6n6eeo6n6.png",
+    "thumb": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNKLut6Hg5PnTBIxAYJ-gOQp6jGWy7NaxuxSpgA64jKE_wPkxGxtmutVLx&s=10"
+  }
+];
+
+    const STORAGE_KEY = "cha_casa_nova_taken_local";
+    let takenGifts = new Set();
+    let activeCategory = "Todos";
+    let availabilityFilter = "all";
+    let searchQuery = "";
+    let selectedGiftName = "";
+
+    const els = {
+      eventTitle: document.getElementById("eventTitle"),
+      eventDate: document.getElementById("eventDate"),
+      eventTime: document.getElementById("eventTime"),
+      eventLocation: document.getElementById("eventLocation"),
+      setupBanner: document.getElementById("setupBanner"),
+      statTotal: document.getElementById("statTotal"),
+      statAvailable: document.getElementById("statAvailable"),
+      statTaken: document.getElementById("statTaken"),
+      categoryPills: document.getElementById("categoryPills"),
+      giftsGrid: document.getElementById("giftsGrid"),
+      searchInput: document.getElementById("searchInput"),
+      rsvpModal: document.getElementById("rsvpModal"),
+      openRsvpBtn: document.getElementById("openRsvpBtn"),
+      closeModalBtn: document.getElementById("closeModalBtn"),
+      rsvpForm: document.getElementById("rsvpForm"),
+      guestName: document.getElementById("guestName"),
+      giftSelect: document.getElementById("giftSelect"),
+      guestMessage: document.getElementById("guestMessage"),
+      submitBtn: document.getElementById("submitBtn"),
+      selectedGiftPreview: document.getElementById("selectedGiftPreview"),
+      previewGiftImg: document.getElementById("previewGiftImg"),
+      previewGiftName: document.getElementById("previewGiftName"),
+      clearGiftBtn: document.getElementById("clearGiftBtn"),
+      formContainer: document.getElementById("formContainer"),
+      successView: document.getElementById("successView"),
+      successSummary: document.getElementById("successSummary"),
+      doneSuccessBtn: document.getElementById("doneSuccessBtn"),
+      toast: document.getElementById("toast")
+    };
+
+    function isScriptConfigured() {
+      return CONFIG.APPS_SCRIPT_URL && CONFIG.APPS_SCRIPT_URL.startsWith("https://script.google.com/");
+    }
+
+    function showToast(message) {
+      els.toast.textContent = message;
+      els.toast.classList.add("visible");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        els.toast.classList.remove("visible");
+      }, 3600);
+    }
+
+    function loadLocalTaken() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          JSON.parse(raw).forEach((name) => takenGifts.add(name));
+        }
+      } catch (_) {}
+    }
+
+    function saveLocalTaken() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(takenGifts)));
+      } catch (_) {}
+    }
+
+    async function syncTakenGiftsFromSheet() {
+      if (!isScriptConfigured()) {
+        els.setupBanner.classList.add("visible");
+        loadLocalTaken();
+        renderAll();
+        return;
+      }
+
+      try {
+        const res = await fetch(CONFIG.APPS_SCRIPT_URL + "?action=list");
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.taken)) {
+            takenGifts = new Set(data.taken.filter(Boolean));
+          }
+        }
+      } catch (_) {
+        loadLocalTaken();
+      }
+      renderAll();
+    }
+
+    function updateStats() {
+      const total = GIFTS.length;
+      const takenCount = GIFTS.filter((g) => takenGifts.has(g.nome)).length;
+      const availableCount = total - takenCount;
+      els.statTotal.textContent = total;
+      els.statAvailable.textContent = availableCount;
+      els.statTaken.textContent = takenCount;
+    }
+
+    function renderCategories() {
+      const categories = ["Todos", ...new Set(GIFTS.map((g) => g.categoria))];
+      els.categoryPills.innerHTML = "";
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-pill" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderCategories();
+          renderGifts();
+        });
+        els.categoryPills.appendChild(btn);
+      });
+    }
+
+    function handleImageError(imgEl, thumbUrl) {
+      if (imgEl.dataset.fallbackStage !== "thumb" && thumbUrl) {
+        imgEl.dataset.fallbackStage = "thumb";
+        imgEl.src = thumbUrl;
+        return;
+      }
+      imgEl.style.display = "none";
+      const fallback = imgEl.nextElementSibling;
+      if (fallback) {
+        fallback.style.display = "flex";
+      }
+    }
+
+    function renderGifts() {
+      const query = searchQuery.trim().toLowerCase();
+      const filtered = GIFTS.filter((gift) => {
+        const matchesCat = activeCategory === "Todos" || gift.categoria === activeCategory;
+        const isTaken = takenGifts.has(gift.nome);
+        const matchesAvail = availabilityFilter === "all" || !isTaken;
+        const matchesQuery = !query || gift.nome.toLowerCase().includes(query) || gift.categoria.toLowerCase().includes(query);
+        return matchesCat && matchesAvail && matchesQuery;
+      });
+
+      els.giftsGrid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state glass-card";
+        empty.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><p>Nenhum presente encontrado com esses filtros.</p>';
+        els.giftsGrid.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((gift) => {
+        const isTaken = takenGifts.has(gift.nome);
+        const card = document.createElement("article");
+        card.className = "gift-card glass-card" + (isTaken ? " taken" : "");
+
+        const media = document.createElement("div");
+        media.className = "gift-media";
+
+        const img = document.createElement("img");
+        img.src = gift.img;
+        img.alt = gift.nome;
+        img.loading = "lazy";
+        img.referrerPolicy = "no-referrer";
+        img.addEventListener("error", () => handleImageError(img, gift.thumb));
+
+        const fallback = document.createElement("div");
+        fallback.className = "gift-fallback";
+        fallback.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span>Imagem ilustrativa</span>';
+
+        const badge = document.createElement("div");
+        badge.className = "status-badge " + (isTaken ? "taken" : "available");
+        badge.innerHTML = '<span class="status-dot"></span><span>' + (isTaken ? "Já escolhido" : "Disponível") + "</span>";
+
+        media.appendChild(img);
+        media.appendChild(fallback);
+        media.appendChild(badge);
+
+        const body = document.createElement("div");
+        body.className = "gift-body";
+
+        const catEl = document.createElement("div");
+        catEl.className = "gift-category";
+        catEl.textContent = gift.categoria;
+
+        const titleEl = document.createElement("h3");
+        titleEl.className = "gift-title";
+        titleEl.textContent = gift.nome;
+
+        const actionBtn = document.createElement("button");
+        actionBtn.type = "button";
+        actionBtn.className = "gift-action-btn";
+        actionBtn.disabled = isTaken;
+
+        if (isTaken) {
+          actionBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Presente reservado</span>';
+        } else {
+          actionBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span>Escolher este presente</span>';
+          actionBtn.addEventListener("click", () => openModal(gift.nome));
+        }
+
+        body.appendChild(catEl);
+        body.appendChild(titleEl);
+        body.appendChild(actionBtn);
+
+        card.appendChild(media);
+        card.appendChild(body);
+        els.giftsGrid.appendChild(card);
+      });
+    }
+
+    function populateGiftSelect() {
+      els.giftSelect.innerHTML = "";
+      const defaultOpt = document.createElement("option");
+      defaultOpt.value = "";
+      defaultOpt.textContent = "Apenas confirmar presença (sem selecionar presente agora)";
+      els.giftSelect.appendChild(defaultOpt);
+
+      GIFTS.forEach((gift) => {
+        const opt = document.createElement("option");
+        opt.value = gift.nome;
+        const isTaken = takenGifts.has(gift.nome);
+        opt.textContent = gift.nome + (isTaken ? " (Já escolhido)" : "");
+        opt.disabled = isTaken;
+        els.giftSelect.appendChild(opt);
+      });
+
+      els.giftSelect.value = selectedGiftName;
+      updateSelectedGiftPreview();
+    }
+
+    function updateSelectedGiftPreview() {
+      const chosen = GIFTS.find((g) => g.nome === els.giftSelect.value);
+      if (chosen) {
+        els.previewGiftImg.src = chosen.img;
+        els.previewGiftImg.alt = chosen.nome;
+        els.previewGiftImg.onerror = () => {
+          if (els.previewGiftImg.src !== chosen.thumb) {
+            els.previewGiftImg.src = chosen.thumb;
+          }
+        };
+        els.previewGiftName.textContent = chosen.nome;
+        els.selectedGiftPreview.style.display = "flex";
+      } else {
+        els.selectedGiftPreview.style.display = "none";
+      }
+    }
+
+    function openModal(giftName = "") {
+      selectedGiftName = giftName;
+      els.formContainer.style.display = "block";
+      els.successView.classList.remove("visible");
+      populateGiftSelect();
+      els.rsvpModal.classList.add("open");
+      els.rsvpModal.setAttribute("aria-hidden", "false");
+      setTimeout(() => els.guestName.focus(), 180);
+    }
+
+    function closeModal() {
+      els.rsvpModal.classList.remove("open");
+      els.rsvpModal.setAttribute("aria-hidden", "true");
+    }
+
+    function renderAll() {
+      updateStats();
+      renderCategories();
+      renderGifts();
+    }
+
+    els.openRsvpBtn.addEventListener("click", () => openModal(""));
+    els.closeModalBtn.addEventListener("click", closeModal);
+    els.doneSuccessBtn.addEventListener("click", closeModal);
+    els.rsvpModal.addEventListener("click", (e) => {
+      if (e.target === els.rsvpModal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && els.rsvpModal.classList.contains("open")) closeModal();
+    });
+
+    els.giftSelect.addEventListener("change", () => {
+      selectedGiftName = els.giftSelect.value;
+      updateSelectedGiftPreview();
+    });
+
+    els.clearGiftBtn.addEventListener("click", () => {
+      selectedGiftName = "";
+      els.giftSelect.value = "";
+      updateSelectedGiftPreview();
+    });
+
+    els.searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderGifts();
+    });
+
+    document.querySelectorAll(".toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".toggle-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        availabilityFilter = btn.dataset.availability;
+        renderGifts();
+      });
+    });
+
+    els.rsvpForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nome = els.guestName.value.trim();
+      const presenca = els.rsvpForm.querySelector('input[name="attendance"]:checked').value;
+      const presente = els.giftSelect.value.trim();
+      const mensagem = els.guestMessage.value.trim();
+
+      if (!nome) {
+        showToast("Informe seu nome para continuar.");
+        return;
+      }
+
+      els.submitBtn.disabled = true;
+      els.submitBtn.innerHTML = '<span class="spinner"></span><span>Enviando...</span>';
+
+      const payload = {
+        nome,
+        presenca,
+        presente: presente || "Nenhum selecionado",
+        mensagem
+      };
+
+      try {
+        if (isScriptConfigured()) {
+          await fetch(CONFIG.APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+        }
+
+        if (presente) {
+          takenGifts.add(presente);
+          saveLocalTaken();
+        }
+
+        renderAll();
+
+        const giftText = presente
+          ? ` com o presente "${presente}"`
+          : "";
+        const attendText = presenca === "Sim"
+          ? "Presença confirmada"
+          : "Resposta registrada (não poderá comparecer)";
+
+        els.successSummary.textContent = `${nome}, ${attendText.toLowerCase()}${giftText}. Obrigado pelo carinho!`;
+        els.formContainer.style.display = "none";
+        els.successView.classList.add("visible");
+        els.rsvpForm.reset();
+        selectedGiftName = "";
+
+        if (!isScriptConfigured()) {
+          showToast("Salvo localmente. Configure a URL do Apps Script para enviar à planilha.");
+        }
+      } catch (_) {
+        showToast("Não foi possível enviar agora. Tente novamente.");
+      } finally {
+        els.submitBtn.disabled = false;
+        els.submitBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span>Enviar Confirmação</span>';
+      }
+    });
+
+    els.eventTitle.textContent = CONFIG.EVENT_TITLE;
+    els.eventDate.textContent = CONFIG.EVENT_DATE;
+    els.eventTime.textContent = CONFIG.EVENT_TIME;
+    els.eventLocation.textContent = CONFIG.EVENT_LOCATION;
+
+    syncTakenGiftsFromSheet();
+  </script>
+</body>
+</html>
