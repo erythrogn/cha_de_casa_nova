@@ -277,8 +277,8 @@
       gap: 14px;
       padding: 14px 20px;
       border-radius: var(--radius-md);
-      background: rgba(249, 242, 227, 0.88);
-      border: 1px solid rgba(201, 162, 89, 0.45);
+      background: rgba(249, 242, 227, 0.92);
+      border: 1px solid rgba(201, 162, 89, 0.5);
       color: #6b5220;
       font-size: 0.86rem;
       margin-bottom: 22px;
@@ -286,6 +286,12 @@
 
     .setup-banner.visible {
       display: flex;
+    }
+
+    .setup-banner.error {
+      background: rgba(254, 236, 236, 0.94);
+      border-color: rgba(217, 83, 79, 0.45);
+      color: #842029;
     }
 
     .setup-banner-left {
@@ -297,7 +303,7 @@
     .setup-banner svg {
       width: 18px;
       height: 18px;
-      color: var(--gold-500);
+      color: currentColor;
       flex-shrink: 0;
     }
 
@@ -898,7 +904,7 @@
       opacity: 0;
       pointer-events: none;
       transition: var(--transition);
-      max-width: 360px;
+      max-width: 400px;
     }
 
     .toast.visible {
@@ -946,15 +952,15 @@
       </p>
 
       <div class="event-meta">
-        <div class="meta-pill">
+        <div class="meta-pill" id="metaDatePill">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
           <span id="eventDate">Data a definir</span>
         </div>
-        <div class="meta-pill">
+        <div class="meta-pill" id="metaTimePill">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <span id="eventTime">Horário a definir</span>
         </div>
-        <div class="meta-pill">
+        <div class="meta-pill" id="metaLocationPill">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           <span id="eventLocation">Endereço do novo lar</span>
         </div>
@@ -990,7 +996,7 @@
     <div class="setup-banner" id="setupBanner">
       <div class="setup-banner-left">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        <span>Modo demonstração local ativo: cole a URL do seu Google Apps Script em <strong>CONFIG.APPS_SCRIPT_URL</strong> para enviar respostas diretamente para a Planilha Google.</span>
+        <span id="setupBannerText"></span>
       </div>
     </div>
 
@@ -1101,9 +1107,9 @@
     const CONFIG = {
       APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwz7ON2Pp5K1YuDEmidaKwCjlesJfpqB98MfK0MkBNIyqLQ1to8jbVyaaTfA_zy8WUx/exec",
       EVENT_TITLE: "Chá de Casa Nova",
-      EVENT_DATE: "Sábado, 19 de Dezembro de 2026",
-      EVENT_TIME: "A partir das 16h00",
-      EVENT_LOCATION: "Nosso Novo Lar"
+      EVENT_DATE: "Domingo, 24 de janeiro de 2027",
+      EVENT_TIME: "A partir das 11h00",
+      EVENT_LOCATION: ""
     };
 
     const GIFTS = [
@@ -1319,7 +1325,6 @@
   }
 ];
 
-    const STORAGE_KEY = "cha_casa_nova_taken_local";
     let takenGifts = new Set();
     let activeCategory = "Todos";
     let availabilityFilter = "all";
@@ -1331,7 +1336,11 @@
       eventDate: document.getElementById("eventDate"),
       eventTime: document.getElementById("eventTime"),
       eventLocation: document.getElementById("eventLocation"),
+      metaDatePill: document.getElementById("metaDatePill"),
+      metaTimePill: document.getElementById("metaTimePill"),
+      metaLocationPill: document.getElementById("metaLocationPill"),
       setupBanner: document.getElementById("setupBanner"),
+      setupBannerText: document.getElementById("setupBannerText"),
       statTotal: document.getElementById("statTotal"),
       statAvailable: document.getElementById("statAvailable"),
       statTaken: document.getElementById("statTaken"),
@@ -1361,48 +1370,52 @@
       return CONFIG.APPS_SCRIPT_URL && CONFIG.APPS_SCRIPT_URL.startsWith("https://script.google.com/");
     }
 
+    function showBanner(message, isError = false) {
+      els.setupBannerText.textContent = message;
+      els.setupBanner.classList.toggle("error", isError);
+      els.setupBanner.classList.add("visible");
+    }
+
+    function hideBanner() {
+      els.setupBanner.classList.remove("visible", "error");
+    }
+
     function showToast(message) {
       els.toast.textContent = message;
       els.toast.classList.add("visible");
       clearTimeout(showToast.timer);
       showToast.timer = setTimeout(() => {
         els.toast.classList.remove("visible");
-      }, 3600);
-    }
-
-    function loadLocalTaken() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          JSON.parse(raw).forEach((name) => takenGifts.add(name));
-        }
-      } catch (_) {}
-    }
-
-    function saveLocalTaken() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(takenGifts)));
-      } catch (_) {}
+      }, 4800);
     }
 
     async function syncTakenGiftsFromSheet() {
       if (!isScriptConfigured()) {
-        els.setupBanner.classList.add("visible");
-        loadLocalTaken();
+        showBanner("Configure a URL do Google Apps Script em CONFIG.APPS_SCRIPT_URL para conectar à Planilha Google.", false);
         renderAll();
         return;
       }
 
       try {
-        const res = await fetch(CONFIG.APPS_SCRIPT_URL + "?action=list");
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data.taken)) {
-            takenGifts = new Set(data.taken.filter(Boolean));
-          }
+        const url = `${CONFIG.APPS_SCRIPT_URL}?action=list&_t=${Date.now()}`;
+        const res = await fetch(url, {
+          method: "GET",
+          credentials: "omit",
+          redirect: "follow"
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
         }
+        const data = await res.json();
+        if (data.status === "error") {
+          throw new Error(data.message || "Erro no Apps Script");
+        }
+        if (Array.isArray(data.taken)) {
+          takenGifts = new Set(data.taken.filter(Boolean));
+        }
+        hideBanner();
       } catch (_) {
-        loadLocalTaken();
+        showBanner("Não foi possível conectar à Planilha Google. Verifique se o Apps Script foi salvo e implantado com acesso para 'Qualquer pessoa'.", true);
       }
       renderAll();
     }
@@ -1631,6 +1644,11 @@
         return;
       }
 
+      if (!isScriptConfigured()) {
+        showToast("URL do Apps Script não configurada.");
+        return;
+      }
+
       els.submitBtn.disabled = true;
       els.submitBtn.innerHTML = '<span class="spinner"></span><span>Enviando...</span>';
 
@@ -1642,20 +1660,30 @@
       };
 
       try {
-        if (isScriptConfigured()) {
-          await fetch(CONFIG.APPS_SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
-          });
+        const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+          method: "POST",
+          credentials: "omit",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          throw new Error(`Erro HTTP ${res.status}`);
         }
 
-        if (presente) {
+        const data = await res.json();
+        if (data.status !== "ok") {
+          throw new Error(data.message || "Falha ao gravar na planilha.");
+        }
+
+        if (Array.isArray(data.taken)) {
+          takenGifts = new Set(data.taken.filter(Boolean));
+        } else if (presente) {
           takenGifts.add(presente);
-          saveLocalTaken();
         }
 
+        hideBanner();
         renderAll();
 
         const giftText = presente
@@ -1670,12 +1698,9 @@
         els.successView.classList.add("visible");
         els.rsvpForm.reset();
         selectedGiftName = "";
-
-        if (!isScriptConfigured()) {
-          showToast("Salvo localmente. Configure a URL do Apps Script para enviar à planilha.");
-        }
-      } catch (_) {
-        showToast("Não foi possível enviar agora. Tente novamente.");
+      } catch (err) {
+        showBanner("Erro ao salvar na planilha. Confirme no Apps Script se o código foi salvo e implantado com 'Quem pode acessar: Qualquer pessoa'.", true);
+        showToast("Não foi possível salvar na planilha: " + (err.message || "verifique a implantação do Apps Script."));
       } finally {
         els.submitBtn.disabled = false;
         els.submitBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span>Enviar Confirmação</span>';
@@ -1683,9 +1708,21 @@
     });
 
     els.eventTitle.textContent = CONFIG.EVENT_TITLE;
-    els.eventDate.textContent = CONFIG.EVENT_DATE;
-    els.eventTime.textContent = CONFIG.EVENT_TIME;
-    els.eventLocation.textContent = CONFIG.EVENT_LOCATION;
+    if (CONFIG.EVENT_DATE) {
+      els.eventDate.textContent = CONFIG.EVENT_DATE;
+    } else {
+      els.metaDatePill.style.display = "none";
+    }
+    if (CONFIG.EVENT_TIME) {
+      els.eventTime.textContent = CONFIG.EVENT_TIME;
+    } else {
+      els.metaTimePill.style.display = "none";
+    }
+    if (CONFIG.EVENT_LOCATION) {
+      els.eventLocation.textContent = CONFIG.EVENT_LOCATION;
+    } else {
+      els.metaLocationPill.style.display = "none";
+    }
 
     syncTakenGiftsFromSheet();
   </script>
