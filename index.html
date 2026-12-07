@@ -316,7 +316,7 @@
     }
 
     .hero-subtitle {
-      max-width: 540px;
+      max-width: 520px;
       margin: 22px auto 34px;
       color: var(--ink-700);
       font-size: 0.98rem;
@@ -1247,7 +1247,7 @@
     <header class="hero">
       <div class="hero-eyebrow hero-anim">
         <span class="eyebrow-line"></span>
-        <span>Novo Capítulo</span>
+        <span>Janeiro 2027</span>
         <span class="eyebrow-line"></span>
       </div>
 
@@ -1256,7 +1256,7 @@
       </div>
 
       <p class="hero-subtitle hero-anim">
-        Estamos abrindo as portas do nosso novo lar e será uma alegria celebrar com você. Confirme sua presença e, se quiser nos presentear, escolha um item abaixo.
+        Tô de casa nova e quero comemorar com você. Confirme sua presença e, se quiser ajudar a montar o espaço, escolha um item na lista abaixo.
       </p>
 
       <div class="event-meta hero-anim" id="eventMeta">
@@ -1282,7 +1282,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>
         <a href="#lista-presentes" class="btn btn-ghost">
-          <span>Explorar Lista</span>
+          <span>Ver Lista</span>
         </a>
       </div>
 
@@ -1307,7 +1307,7 @@
         <div class="controls-row">
           <div class="search-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="searchInput" placeholder="Buscar presente...">
+            <input type="text" id="searchInput" placeholder="Buscar na lista...">
           </div>
 
           <div class="segmented-control" id="availabilityControl" role="group" aria-label="Filtro de disponibilidade">
@@ -1324,7 +1324,7 @@
     </section>
 
     <footer>
-      <p>Fotos meramente ilustrativas para referência. Sua presença é o que torna este dia especial.</p>
+      <p>As fotos são apenas referências. O importante mesmo é você aparecer por lá.</p>
     </footer>
   </div>
 
@@ -1334,7 +1334,7 @@
         <div class="modal-top">
           <div>
             <h2 id="modalHeading">Confirmar Presença</h2>
-            <p>Informe seu nome para registrar na lista.</p>
+            <p>Preencha seus dados para registrar na lista.</p>
           </div>
           <button type="button" class="close-btn" id="closeModalBtn" aria-label="Fechar">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -1344,7 +1344,7 @@
         <div class="selected-preview" id="selectedGiftPreview" style="display: none;">
           <img id="previewGiftImg" src="" alt="">
           <div class="selected-preview-info">
-            <div class="selected-preview-kicker">Presente selecionado</div>
+            <div class="selected-preview-kicker">Item selecionado</div>
             <div class="selected-preview-name" id="previewGiftName"></div>
           </div>
           <button type="button" class="clear-link" id="clearGiftBtn">Remover</button>
@@ -1352,42 +1352,42 @@
 
         <form id="rsvpForm">
           <div class="field">
-            <label for="guestName">Nome completo</label>
-            <input type="text" id="guestName" class="input-ctrl" placeholder="Ex.: Maria Silva" required>
+            <label for="guestName">Seu nome</label>
+            <input type="text" id="guestName" class="input-ctrl" placeholder="Nome e sobrenome" required>
           </div>
 
           <div class="field">
-            <label>Você poderá comparecer?</label>
+            <label>Você vai conseguir ir?</label>
             <div class="attendance-grid">
               <label class="choice-card">
                 <input type="radio" name="attendance" value="Sim" checked>
                 <span class="choice-box">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span>Sim, estarei lá</span>
+                  <span>Sim, eu vou</span>
                 </span>
               </label>
               <label class="choice-card">
                 <input type="radio" name="attendance" value="Não">
                 <span class="choice-box">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                  <span>Não poderei ir</span>
+                  <span>Não vou conseguir</span>
                 </span>
               </label>
             </div>
           </div>
 
           <div class="field">
-            <label for="giftSelect">Presente escolhido (opcional)</label>
+            <label for="giftSelect">Presente (opcional)</label>
             <select id="giftSelect" class="input-ctrl"></select>
           </div>
 
           <div class="field">
             <label for="guestMessage">Recado (opcional)</label>
-            <textarea id="guestMessage" class="input-ctrl" placeholder="Deixe uma mensagem para o novo lar..."></textarea>
+            <textarea id="guestMessage" class="input-ctrl" placeholder="Se quiser deixar algum recado ou aviso..."></textarea>
           </div>
 
           <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">
-            <span>Enviar Confirmação</span>
+            <span>Enviar</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           </button>
         </form>
@@ -1397,7 +1397,7 @@
         <div class="success-ring">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline class="check-path" points="20 6 9 17 4 12"/></svg>
         </div>
-        <h3>Presença Registrada</h3>
+        <h3>Tudo certo</h3>
         <p id="successSummary"></p>
         <button type="button" class="btn btn-primary" id="doneSuccessBtn">Voltar à Lista</button>
       </div>
@@ -1903,7 +1903,7 @@
       if (filtered.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty-state";
-        empty.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><p>Nenhum presente encontrado com esses filtros.</p>';
+        empty.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><p>Nenhum item encontrado com esses filtros.</p>';
         els.giftsGrid.appendChild(empty);
         return;
       }
@@ -1925,7 +1925,7 @@
 
         const fallback = document.createElement("div");
         fallback.className = "gift-fallback";
-        fallback.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span>Imagem ilustrativa</span>';
+        fallback.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span>Foto de referência</span>';
 
         const chip = document.createElement("div");
         chip.className = "status-chip " + (isTaken ? "taken" : "available");
@@ -1954,7 +1954,7 @@
         if (isTaken) {
           actionBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Já escolhido</span>';
         } else {
-          actionBtn.innerHTML = '<span>Presentear</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+          actionBtn.innerHTML = '<span>Escolher</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
           actionBtn.addEventListener("click", () => openModal(gift.nome));
         }
 
@@ -1976,7 +1976,7 @@
       els.giftSelect.innerHTML = "";
       const defaultOpt = document.createElement("option");
       defaultOpt.value = "";
-      defaultOpt.textContent = "Apenas confirmar presença (sem selecionar presente)";
+      defaultOpt.textContent = "Só confirmar presença (sem selecionar presente)";
       els.giftSelect.appendChild(defaultOpt);
 
       GIFTS.forEach((gift) => {
@@ -2153,12 +2153,18 @@
         updateStats();
         renderGifts(false);
 
-        const giftText = presente ? ` com o presente "${presente}"` : "";
-        const attendText = presenca === "Sim"
-          ? "presença confirmada"
-          : "resposta registrada (não poderá comparecer)";
+        let summaryText = "";
+        if (presenca === "Sim") {
+          summaryText = presente
+            ? `${nome}, presença confirmada e "${presente}" reservado. Te espero lá.`
+            : `${nome}, presença confirmada. Te espero lá.`;
+        } else {
+          summaryText = presente
+            ? `${nome}, resposta registrada e "${presente}" reservado. Valeu por avisar.`
+            : `${nome}, resposta registrada. Valeu por avisar.`;
+        }
 
-        els.successSummary.textContent = `${nome}, ${attendText}${giftText}. Obrigado pelo carinho.`;
+        els.successSummary.textContent = summaryText;
         els.formContainer.style.display = "none";
         els.successView.classList.add("visible");
         els.rsvpForm.reset();
@@ -2170,7 +2176,7 @@
         showToast("Não foi possível salvar na planilha: " + detail);
       } finally {
         els.submitBtn.disabled = false;
-        els.submitBtn.innerHTML = '<span>Enviar Confirmação</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+        els.submitBtn.innerHTML = '<span>Enviar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
       }
     });
 
