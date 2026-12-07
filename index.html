@@ -1105,7 +1105,7 @@
 
   <script>
     const CONFIG = {
-      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwz7ON2Pp5K1YuDEmidaKwCjlesJfpqB98MfK0MkBNIyqLQ1to8jbVyaaTfA_zy8WUx/exec",
+      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyBep7oKBgrtPk3dzgiE4B9b2fmZ_5alayQ9aNszQr7L2TjRGUeLdSq-edgKHOai4az/exec",
       EVENT_TITLE: "Chá de Casa Nova",
       EVENT_DATE: "Domingo, 24 de janeiro de 2027",
       EVENT_TIME: "A partir das 11h00",
@@ -1414,8 +1414,9 @@
           takenGifts = new Set(data.taken.filter(Boolean));
         }
         hideBanner();
-      } catch (_) {
-        showBanner("Não foi possível conectar à Planilha Google. Verifique se o Apps Script foi salvo e implantado com acesso para 'Qualquer pessoa'.", true);
+      } catch (err) {
+        const detail = err && err.message ? ` (${err.message})` : "";
+        showBanner("Não foi possível sincronizar com a Planilha Google" + detail + ". Se estiver abrindo direto do disco, teste via servidor local ou hospedado em HTTPS.", true);
       }
       renderAll();
     }
@@ -1699,8 +1700,9 @@
         els.rsvpForm.reset();
         selectedGiftName = "";
       } catch (err) {
-        showBanner("Erro ao salvar na planilha. Confirme no Apps Script se o código foi salvo e implantado com 'Quem pode acessar: Qualquer pessoa'.", true);
-        showToast("Não foi possível salvar na planilha: " + (err.message || "verifique a implantação do Apps Script."));
+        const detail = err && err.message ? err.message : "verifique a implantação do Apps Script.";
+        showBanner("Erro ao salvar na planilha (" + detail + ").", true);
+        showToast("Não foi possível salvar na planilha: " + detail);
       } finally {
         els.submitBtn.disabled = false;
         els.submitBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span>Enviar Confirmação</span>';
